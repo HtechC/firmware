@@ -89,7 +89,9 @@ void IrRead::setup() {
     }
     if (count == 0) gsetIrRxPin(true);
 
-    setup_ir_pin(bruceConfigPins.irRx, INPUT);
+    setup_ir_pin(bruceConfigPins.irRx, INPUT_PULLUP);
+    delay(500);
+
     if (headless) return;
     returnToMenu = true;
     std::vector<Option> quickRemoteOptions = {
